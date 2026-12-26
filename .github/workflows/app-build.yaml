@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - master
-      - syncplay-fix
   pull_request:
   workflow_dispatch:
 
@@ -41,9 +40,9 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release delete syncplay-fix-latest --cleanup-tag --yes || true
-          gh release create syncplay-fix-latest build/gh-app-publish/*.apk \
+          gh release delete debug-latest --cleanup-tag --yes || true
+          gh release create debug-latest build/gh-app-publish/*.apk \
             --prerelease \
             --target "${{ github.sha }}" \
-            --title "SyncPlay fix (debug build)" \
+            --title "Debug build (SyncPlay fix)" \
             --notes "Debug APK built from ${{ github.sha }}"

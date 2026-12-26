@@ -73,6 +73,9 @@ fun WebSettings.applyDefault() {
     javaScriptEnabled = true
     domStorageEnabled = true
     setSupportMultipleWindows(true)
+    // SyncPlay starts playback from a WebSocket command, which never has user
+    // activation; the default policy rejects that play() call.
+    mediaPlaybackRequiresUserGesture = false
 }
 
 /**
